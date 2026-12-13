@@ -111,3 +111,9 @@ Resources:
 * In-browser playground: https://play.nutrialang.org/
 
 * Standard Library: https://nutrialang.org/ref/stdlib/
+
+## Let's build Nutria together
+
+A language succeeds when a community makes it their own. If you love writing simple, readable code, we'd love to have you contribute to Nutria. Help us shape what comes next.
+
+Have a feature request or found a bug? [Open a GitHub issue](https://github.com/nutria-lang/nutriac/issues). For feedback, reach out to me at [naren.yellavula@gmail.com](mailto:naren.yellavula@gmail.com).
