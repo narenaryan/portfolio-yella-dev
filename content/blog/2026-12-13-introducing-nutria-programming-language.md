@@ -14,14 +14,14 @@ I am glad to announce my new general-purpose programming language called **[Nutr
 
 The primary audience is Python, Ruby, and Go developers looking to write elegant programs without compromising readability.
 
-In the age of AI, it's tempting to use highly verbose, steep-learning-curve programming languages like Rust & Zig, with the sense that AI can understand & write them. Not every use case requires that performance. Few domains come to mind:
+In the age of AI, it's tempting to use highly verbose, steep-learning-curve programming languages like Rust & Zig, with the sense that AI can understand & write them. Not every use case requires that level of performance. A few areas where simplicity matters more come to mind:
 
 1. Scripting
 2. Data transformation
 3. CLI tools
 4. I/O heavy projects
 
-Go strikes a good balance between performance & simplicity, but it is designed with server software in mind. It took me a while to get going in Go, whereas I can start printing in Python in no time.
+Go strikes a good balance between performance & simplicity, but it is designed with server software in mind. It took me a while to get going in Go, whereas I can start scripting in Python in no time.
 
 Python’s syntax, cumbersome module import system, lack of true private abstractions, and oversimplification of code can be a double-edged sword when complexity takes over. Therefore I created Nutria, a language that pairs Python-style dynamic values with Go-style packages, public/private visibility, and secure default Network/FileSystem grants. Like Go, Nutria includes a formatter to enforce a consistent style, no matter who writes Nutria code.
 
