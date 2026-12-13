@@ -122,6 +122,8 @@ a:hover { color: var(--link); }
 .prose h3 { margin: 1.9em 0 .55em; font-size: 20px; line-height: 1.38; font-weight: 700; }
 .prose a { color: var(--link); text-decoration: underline; text-underline-offset: 3px; }
 .article .prose img { display: none; }
+.article .prose img.article-image { display: block; }
+.article .prose img.nutria-logo { width: 280px; max-width: 100%; height: auto; margin: 26px auto; }
 .prose img { max-width: 100%; height: auto; margin: 26px 0 8px; }
 .prose pre { overflow: auto; padding: 18px; background: #f1ece3; border: 1px solid var(--line); font-size: 14px; line-height: 1.55; }
 .prose code { font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace; font-size: .88em; }

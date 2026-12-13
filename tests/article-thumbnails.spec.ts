@@ -1,6 +1,6 @@
 import { expect, test } from '@playwright/test';
-import articles from '../lib/social-articles.json';
 import { articleArtwork } from '../lib/article-artwork';
+import { getPosts } from '../lib/content';
 
 test('unmapped future articles do not request a missing thumbnail', () => {
   expect(articleArtwork('future-post')).toBeUndefined();
@@ -10,24 +10,30 @@ test('unmapped future articles do not request a missing thumbnail', () => {
 for (const route of ['/blog/', '/']) {
   test(`${route} has the correct artwork and accessible link for every article`, async ({ page }) => {
     await page.goto(route);
+    const posts = await getPosts();
+    const expectedPosts = route === '/blog/' ? posts : posts.slice(0, 3);
     const rows = page.locator('a.card');
-    await expect(rows).toHaveCount(route === '/blog/' ? Object.keys(articles).length : 3);
+    await expect(rows).toHaveCount(expectedPosts.length);
     const slugs: string[] = [];
     for (let index = 0; index < await rows.count(); index++) {
       const row = rows.nth(index);
       const href = (await row.getAttribute('href'))!;
       const slug = href.split('/').filter(Boolean).at(-1)!;
       slugs.push(slug);
-      expect(Object.hasOwn(articles, slug)).toBe(true);
+      const post = expectedPosts.find(post => post.slug === slug)!;
+      const curatedArtwork = articleArtwork(slug);
+      const src = curatedArtwork ?? post.cardImage;
       const image = row.locator('img');
-      await expect(image).toHaveCount(1);
-      await expect(image).toHaveAttribute('src', `/artwork/blog/${slug}.webp`);
-      await expect(image).toHaveAttribute('alt', '');
+      await expect(image).toHaveCount(src ? 1 : 0);
+      if (!src) continue;
+      await expect(image).toHaveAttribute('src', src);
+      await expect(image).toHaveAttribute('alt', curatedArtwork ? '' : (post.cardImageAlt ?? ''));
       await expect(image).toHaveAttribute('width', '320');
       await expect(image).toHaveAttribute('height', '320');
       await expect(image).toHaveAttribute('loading', index === 0 ? 'eager' : 'lazy');
       await image.scrollIntoViewIfNeeded();
-      await expect.poll(() => image.evaluate(img => (img as HTMLImageElement).naturalWidth)).toBe(320);
+      await expect.poll(() => image.evaluate(img => (img as HTMLImageElement).naturalWidth)).toBeGreaterThan(0);
+      if (curatedArtwork) await expect.poll(() => image.evaluate(img => (img as HTMLImageElement).naturalWidth)).toBe(320);
       await expect(row).toHaveAccessibleName(new RegExp((await row.locator('h2').innerText()).replace(/[.*+?^${}()|[\]\\]/g, '\\$&')));
       await expect(row.locator('a, button, [tabindex]')).toHaveCount(0);
       const artBox = (await image.boundingBox())!;
@@ -37,7 +43,7 @@ for (const route of ['/blog/', '/']) {
       expect(artBox.y).toBeCloseTo(textBox.y, 1);
     }
     expect(new Set(slugs).size).toBe(slugs.length);
-    if (route === '/blog/') expect(slugs.sort()).toEqual(Object.keys(articles).sort());
+    expect(slugs.sort()).toEqual(expectedPosts.map(post => post.slug).sort());
     expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(true);
   });
 }
