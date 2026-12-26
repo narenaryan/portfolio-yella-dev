@@ -75,11 +75,11 @@ pkg main
 import math
 
 // Point represents a Geometric Point as a record
-rec Point { x: Int, y: Int }
+record Point { x: Int, y: Int }
 
 // A record method to compute distance to a target point
 Point::distanceTo(self, p) {
-    ret math.Sqrt(
+    return math.Sqrt(
         math.ToFloat(square(p.x - self.x)) +
         math.ToFloat(square(p.y - self.y))
     )
@@ -87,7 +87,7 @@ Point::distanceTo(self, p) {
 
 // Helper
 fun square(x) {
-    ret x * x
+    return x * x
 }
 
 // Entrypoint
