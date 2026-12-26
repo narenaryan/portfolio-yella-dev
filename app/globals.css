@@ -7,7 +7,39 @@
   --muted: #6f6b63;
   --line: #e8e2d8;
   --link: #0b6f68;
+  --surface: #fff;
+  --code-bg: #f1ece3;
+  --hover-bg: #f6f1e8;
+  --active-bg: #edf2ee;
   --font-body: Merriweather, ui-serif, Georgia, Cambria, "Times New Roman", Times, serif;
+}
+
+:root[data-theme="dark"] {
+  color-scheme: dark;
+  --bg: #191a18;
+  --text: #e9e6df;
+  --muted: #b1ada3;
+  --line: #3b3d36;
+  --link: #72c9bc;
+  --surface: #232520;
+  --code-bg: #252720;
+  --hover-bg: #30332b;
+  --active-bg: #253b34;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    color-scheme: dark;
+    --bg: #191a18;
+    --text: #e9e6df;
+    --muted: #b1ada3;
+    --line: #3b3d36;
+    --link: #72c9bc;
+    --surface: #232520;
+    --code-bg: #252720;
+    --hover-bg: #30332b;
+    --active-bg: #253b34;
+  }
 }
 
 * { box-sizing: border-box; }
@@ -41,6 +73,9 @@ a:hover { color: var(--link); }
   border-bottom: 1px solid var(--line);
 }
 .logo { font-weight: 700; letter-spacing: -.02em; }
+.header-controls { display: flex; align-items: center; justify-content: flex-end; flex-wrap: wrap; gap: 14px; }
+.theme-selector { border: 1px solid var(--line); border-radius: 5px; padding: 6px 8px; background: var(--bg); color: var(--muted); font-family: ui-sans-serif, system-ui, sans-serif; font-size: 13px; cursor: pointer; }
+.theme-selector:focus-visible { outline: 2px solid var(--link); outline-offset: 3px; }
 .nav { display: flex; flex-wrap: wrap; justify-content: flex-end; gap: 14px; }
 .nav a { color: var(--muted); font-size: 15px; line-height: 1.2; }
 .nav a:hover { color: var(--text); }
@@ -125,7 +160,7 @@ a:hover { color: var(--link); }
 .article .prose img.article-image { display: block; }
 .article .prose img.nutria-logo { width: 280px; max-width: 100%; height: auto; margin: 26px auto; }
 .prose img { max-width: 100%; height: auto; margin: 26px 0 8px; }
-.prose pre { overflow: auto; padding: 18px; background: #f1ece3; border: 1px solid var(--line); font-size: 14px; line-height: 1.55; }
+.prose pre { overflow: auto; padding: 18px; background: var(--code-bg); border: 1px solid var(--line); font-size: 14px; line-height: 1.55; }
 .prose code { font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace; font-size: .88em; }
 .prose blockquote { margin-left: 0; padding-left: 18px; border-left: 2px solid var(--line); color: var(--muted); }
 .prose ul, .prose ol { margin: 1.15em 0; padding-left: 1.5em; }
@@ -168,7 +203,7 @@ a:hover { color: var(--link); }
   padding: 10px 14px;
   border: 1px solid var(--line);
   border-radius: 999px;
-  background: rgba(251, 250, 247, .96);
+  background: var(--bg);
   color: var(--text);
   box-shadow: 0 8px 28px rgba(29, 29, 27, .12);
   cursor: pointer;
@@ -215,18 +250,19 @@ a:hover { color: var(--link); }
 
 .font-tester { position: fixed; right: 18px; bottom: 18px; z-index: 50; font-family: ui-sans-serif, system-ui, sans-serif; }
 .font-tester > button,
-.font-tester-panel button { border: 1px solid var(--line); background: #fff; color: var(--text); padding: 9px 12px; font: inherit; font-size: 13px; cursor: pointer; }
+.font-tester-panel button { border: 1px solid var(--line); background: var(--surface); color: var(--text); padding: 9px 12px; font: inherit; font-size: 13px; cursor: pointer; }
 .font-tester > button { border-radius: 999px; box-shadow: 0 6px 20px rgba(0,0,0,.08); }
-.font-tester-panel { position: absolute; right: 0; bottom: 44px; display: grid; min-width: 190px; border: 1px solid var(--line); background: #fff; box-shadow: 0 10px 30px rgba(0,0,0,.1); }
+.font-tester-panel { position: absolute; right: 0; bottom: 44px; display: grid; min-width: 190px; border: 1px solid var(--line); background: var(--surface); box-shadow: 0 10px 30px rgba(0,0,0,.1); }
 .font-tester-panel button { border-width: 0 0 1px; text-align: left; }
-.font-tester-panel button:hover { background: #f6f1e8; }
+.font-tester-panel button:hover { background: var(--hover-bg); }
 
 @media (max-width: 640px) {
   .card-with-artwork { grid-template-columns: 88px minmax(0, 1fr); gap: 16px; }
   .card h2 { font-size: 22px; }
   body { font-size: 17px; }
   .site-header { display: block; padding-top: 24px; padding-bottom: 22px; }
-  .nav { justify-content: flex-start; gap: 10px 14px; margin-top: 14px; }
+  .header-controls { justify-content: flex-start; margin-top: 14px; }
+  .nav { justify-content: flex-start; gap: 10px 14px; }
   .container { padding-top: 34px; }
   .page-title { font-size: 38px; }
   .article h1 { font-size: 30px; line-height: 1.25; }
@@ -251,7 +287,7 @@ a:hover { color: var(--link); }
 .article-toc ol ol { padding-left: 14px; }
 .article-toc a { display: block; padding: 7px 10px; border-left: 2px solid transparent; color: var(--muted); overflow-wrap: anywhere; }
 .article-toc a:hover { color: var(--link); }
-.article-toc a[aria-current="location"] { color: var(--link); border-left-color: var(--link); background: #edf2ee; font-weight: 600; }
+.article-toc a[aria-current="location"] { color: var(--link); border-left-color: var(--link); background: var(--active-bg); font-weight: 600; }
 .article-toc a:focus-visible, .toc-mobile summary:focus-visible { outline: 2px solid var(--link); outline-offset: 2px; }
 .toc-desktop { display: none; }
 .toc-title { margin: 0 0 12px 12px; font-size: 12px; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; }
