@@ -180,7 +180,7 @@ fun Main() {
 
     let total = 0
     for n := 1..5 {
-        atotal += n
+        total += n
     }
     Println(total) // 15
 
