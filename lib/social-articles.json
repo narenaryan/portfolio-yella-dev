@@ -133,5 +133,37 @@
       "and accepting reality."
     ],
     "alt": "Never Complain. Cream card with teal and sand dotted waves suggesting fleeting reactions and recurring patterns of complaint."
+  },
+  "nutria-programming-language": {
+    "label": "NUTRIA · INTRODUCTION",
+    "titleLines": [
+      "Introducing The Nutria",
+      "Programming Language"
+    ],
+    "subtitleLines": [
+      "Readable programs for humans",
+      "and AI agents."
+    ],
+    "alt": "Introducing The Nutria Programming Language. Cream card with teal and sand contour lines representing language ideas converging.",
+    "engine": "contours",
+    "seed": 20261213,
+    "metaphor": "Language ideas converging into a new design.",
+    "titleSize": 46
+  },
+  "nutria-programming-language-basics": {
+    "label": "NUTRIA · TUTORIAL 01",
+    "titleLines": [
+      "Learn Nutria in",
+      "10 minutes"
+    ],
+    "subtitleLines": [
+      "From your first program to",
+      "records, contracts and tests."
+    ],
+    "alt": "Learn Nutria in 10 minutes. Cream card with teal and sand nested squares representing the building blocks of a language.",
+    "engine": "grid",
+    "seed": 20261225,
+    "metaphor": "Language building blocks.",
+    "titleSize": 50
   }
 }

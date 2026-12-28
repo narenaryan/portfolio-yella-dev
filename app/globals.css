@@ -9,6 +9,13 @@
   --link: #0b6f68;
   --surface: #fff;
   --code-bg: #f1ece3;
+  --syntax-keyword: #713694;
+  --syntax-string: #17664b;
+  --syntax-number: #963b16;
+  --syntax-comment: #5e6258;
+  --syntax-function: #0b5d81;
+  --syntax-type: #86570a;
+  --syntax-operator: #5f395f;
   --hover-bg: #f6f1e8;
   --active-bg: #edf2ee;
   --font-body: Merriweather, ui-serif, Georgia, Cambria, "Times New Roman", Times, serif;
@@ -23,6 +30,13 @@
   --link: #72c9bc;
   --surface: #232520;
   --code-bg: #252720;
+  --syntax-keyword: #dcb9ef;
+  --syntax-string: #a1d9ae;
+  --syntax-number: #ffb38b;
+  --syntax-comment: #a7aea0;
+  --syntax-function: #91d1ef;
+  --syntax-type: #f0d18d;
+  --syntax-operator: #c9b9db;
   --hover-bg: #30332b;
   --active-bg: #253b34;
 }
@@ -37,6 +51,13 @@
     --link: #72c9bc;
     --surface: #232520;
     --code-bg: #252720;
+    --syntax-keyword: #dcb9ef;
+    --syntax-string: #a1d9ae;
+    --syntax-number: #ffb38b;
+    --syntax-comment: #a7aea0;
+    --syntax-function: #91d1ef;
+    --syntax-type: #f0d18d;
+    --syntax-operator: #c9b9db;
     --hover-bg: #30332b;
     --active-bg: #253b34;
   }
@@ -162,6 +183,19 @@ a:hover { color: var(--link); }
 .prose img { max-width: 100%; height: auto; margin: 26px 0 8px; }
 .prose pre { overflow: auto; padding: 18px; background: var(--code-bg); border: 1px solid var(--line); font-size: 14px; line-height: 1.55; }
 .prose code { font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace; font-size: .88em; }
+/* Syntax tokens are already present in the static HTML. Reuse the site's
+   theme variables so highlighting works even before hydration or without JS. */
+.prose pre code { font-size: inherit; }
+.prose pre .hljs-keyword, .prose pre .hljs-literal, .prose pre .hljs-meta { color: var(--syntax-keyword); }
+.prose pre .hljs-string, .prose pre .hljs-regexp, .prose pre .hljs-addition { color: var(--syntax-string); }
+.prose pre .hljs-number, .prose pre .hljs-deletion { color: var(--syntax-number); }
+.prose pre .hljs-comment, .prose pre .hljs-quote { color: var(--syntax-comment); }
+.prose pre .hljs-title, .prose pre .hljs-built_in, .prose pre .hljs-section { color: var(--syntax-function); }
+.prose pre .hljs-type, .prose pre .hljs-title.class_, .prose pre .hljs-attr, .prose pre .hljs-attribute { color: var(--syntax-type); }
+.prose pre .hljs-operator, .prose pre .hljs-symbol, .prose pre .hljs-variable { color: var(--syntax-operator); }
+.prose pre .hljs-emphasis { font-style: italic; }
+.prose pre .hljs-strong { font-weight: 700; }
+
 .prose blockquote { margin-left: 0; padding-left: 18px; border-left: 2px solid var(--line); color: var(--muted); }
 .prose ul, .prose ol { margin: 1.15em 0; padding-left: 1.5em; }
 .prose ul { list-style: disc; }

@@ -74,6 +74,26 @@ card_image_alt = "Alt text"
 
 The current Next.js design does not show blog preview images or inline article images, but the metadata/content is preserved.
 
+### Code highlighting
+
+Label fenced code blocks with a language, for example:
+
+````markdown
+```nutria
+fun Main() {
+    Println("Hello, Nutria!")
+}
+```
+````
+
+Highlighted languages include Nutria (`nutria` or `nu`), Go, Python, Rust,
+JavaScript, TypeScript, Bash (`sh`), JSON, YAML, TOML and Markdown. Leave output
+and prose fences unlabelled or use `text` to keep them uncolored. Unknown labels
+also render as plain code. Highlighting is generated during the Markdown build
+with [highlight.js](https://highlightjs.org/); the Nutria grammar lives in
+`lib/highlight.ts`. It is lexical, not a language validator. The site's
+light/dark theme controls the colors with no client-side highlighting script.
+
 Photography is configured in `content/photography/_index.md`:
 
 ```toml

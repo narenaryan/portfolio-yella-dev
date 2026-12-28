@@ -2,6 +2,7 @@ import { remark } from 'remark';
 import gfm from 'remark-gfm';
 import html from 'remark-html';
 import type { Root, Nodes } from 'mdast';
+import { highlightedCode } from './highlight';
 
 export type ArticleHeading = {
   id: string;
@@ -50,7 +51,28 @@ export async function renderMarkdown(markdown: string) {
     };
   }
 
-  const processed = await remark().use(gfm).use(collectHeadings)
+  // Convert only actual fenced/indented code AST nodes. Highlight.js escapes
+  // source text; inline code, raw HTML and unknown languages are untouched.
+  function highlightBlocks() {
+    return (tree: Root) => {
+      function visit(node: Nodes) {
+        if (!('children' in node)) return;
+        const children: Nodes[] = node.children;
+        for (let i = 0; i < children.length; i++) {
+          const child = children[i];
+          if (child.type === 'code') {
+            const value = highlightedCode(child.value, child.lang);
+            if (value !== undefined) children[i] = { type: 'html', value };
+          } else {
+            visit(child);
+          }
+        }
+      }
+      visit(tree);
+    };
+  }
+
+  const processed = await remark().use(gfm).use(collectHeadings).use(highlightBlocks)
     .use(html, { sanitize: false }).process(markdown);
   return { html: processed.toString(), headings };
 }
